@@ -1,0 +1,6 @@
+node_modules/
+.wrangler/
+.dev.vars
+.dive-diary-key
+dist/
+.DS_Store

@@ -1,0 +1,36 @@
+{
+  "name": "dive-diary",
+  "main": "src/worker.ts",
+  "compatibility_date": "2025-12-01",
+  "observability": { "enabled": true },
+  // Private by default: PUBLIC_READ must remain "0" unless the owner explicitly wants a public diary.
+  // Blank by default: SEED_SAMPLES must remain "0" unless the owner explicitly opts into synthetic sample dives.
+  // Maps draw from built-in data by default. MAP_TILES adds islands, reefs and streets when zoomed in (see docs/setup.md).
+  // Owner/viewer emails and DIARY_API_KEY are Worker secrets (never commit them here).
+  "vars": {
+    "PUBLIC_READ": "0",
+    "SEED_SAMPLES": "0",
+    "MAP_TILES": "",
+    "GOOGLE_CLIENT_ID": ""
+  },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/mcp", "/mcp/*", "/media/*", "/upload/*", "/s/*", "/dives/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "dive-diary",
+      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "dive-diary-media"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env
+*.key
+.dive-diary-key
+.private-terms
