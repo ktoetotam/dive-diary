@@ -59,3 +59,7 @@ Install into a specific harness (symlink by default, or pass `--copy`):
 ```bash
 python3 -m unittest discover -s tests -v
 ```
+
+## Licence
+
+[MIT](LICENSE). The bundled map libraries, map data and font keep their own licences, listed in [starter/THIRD-PARTY-NOTICES.md](starter/THIRD-PARTY-NOTICES.md).
